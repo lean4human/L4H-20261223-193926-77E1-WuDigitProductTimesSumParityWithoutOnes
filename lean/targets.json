@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-193926-77E1-WuDigitProductTimesSumParityWithoutOnes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c",
+      "source": {
+        "revision": "0102da14512ace1b6d4ba89c565c5bd767921d41",
+        "path": "README.md",
+        "sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A398768, revision fourteen, lines five through seven, divisibility rule and evenness conjecture.",
+        "prior_credit": "Chai Wah Wu posed the conjecture and its equivalent odd number version. Olivier Gérard recorded the underlying divisibility condition and David A. Corneth the restriction on digits. In Open Math Agents, LAPRAI and wtho704 stated the two versions. darad124 noted their equivalence. PieLord757, dogaozden and dreadloop contributed case splits and partial checks. The Mathematics repository of lukeroyle-beep reports a finite search through forty seven digits."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. Write $S(n)$ for the sum of its decimal digits and $P(n)$ for their product, counting every occurrence. Use the ordinary decimal expansion without leading zeros.\n\nSuppose every digit of $n$ is in $\\{2,3,4,5,6,7,8,9\\}$ and\n$$P(n)S(n)\\mid n.$$\nMust $n$ be even? Under this divisibility condition, this is equivalent to asking whether at least one digit must be even.\n\nFor example, $432$ qualifies because $P(432)=24$, $S(432)=9$ and $432=2\\cdot24\\cdot9$.",
+          "title": "Must a number with no zeros or ones be even if its digit product times its digit sum divides it?",
+          "value": "The question asks whether an odd multiple of the product of its two digit statistics must contain a one. Existing computations cover only a finite range."
+        },
+        "zh": {
+          "statement": "设 $n$ 是正整数。将它写成不带前导零的十进制数，用 $S(n)$ 表示各位数字之和，用 $P(n)$ 表示各位数字之积。重复出现的数字按出现次数计算。\n\n假设 $n$ 的每一位数字都属于 $\\{2,3,4,5,6,7,8,9\\}$，并且\n$$P(n)S(n)\\mid n.$$\n那么 $n$ 一定是偶数吗？在这个整除条件下，这等价于问它是否至少有一位是偶数。\n\n例如，$432$ 满足条件，因为 $P(432)=24$，$S(432)=9$，且 $432=2\\cdot24\\cdot9$。",
+          "title": "不含零和一的数若能被数字积与数字和的乘积整除，就一定是偶数吗？",
+          "value": "这道题也可以问，一个奇数若能被它的数字和与数字积的乘积整除，是否一定含有数字一。已有计算只覆盖有限范围。"
+        }
+      }
+    }
+  }
 }
