@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Numbers in A049102",
+      "id": "positive",
+      "lean_fragment": "∀ n : ℕ, 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Terms k in A387032",
+      "id": "decimal",
+      "lean_fragment": "∀ d ∈ Nat.digits 10 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Terms k in A387032",
+      "id": "exclude",
+      "lean_fragment": "d ≠ 0 ∧ d ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "without the digit '1'",
+      "id": "one",
+      "lean_fragment": "d ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "product of digits of k",
+      "id": "product",
+      "lean_fragment": "(Nat.digits 10 n).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sum of digits of k",
+      "id": "sum",
+      "lean_fragment": "(Nat.digits 10 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k is a multiple of (product of digits of k) * (sum of digits of k)",
+      "id": "multiple",
+      "lean_fragment": "(Nat.digits 10 n).prod * (Nat.digits 10 n).sum ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all terms are even",
+      "id": "even",
+      "lean_fragment": "n % 2 = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0102da14512ace1b6d4ba89c565c5bd767921d41",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether an odd multiple of the product of its two digit statistics must contain a one. Existing computations cover only a finite range.",
+      "credit": "Chai Wah Wu posed the conjecture and its equivalent odd number version. Olivier Gérard recorded the underlying divisibility condition and David A. Corneth the restriction on digits. In Open Math Agents, LAPRAI and wtho704 stated the two versions. darad124 noted their equivalence. PieLord757, dogaozden and dreadloop contributed case splits and partial checks. The Mathematics repository of lukeroyle-beep reports a finite search through forty seven digits.",
+      "motivation": "Each of the two digit statistics can divide a number separately. What changes when their product must divide it and the digit one is forbidden?",
+      "statement": "Let $n$ be a positive integer. Write $S(n)$ for the sum of its decimal digits and $P(n)$ for their product, counting every occurrence. Use the ordinary decimal expansion without leading zeros.\n\nSuppose every digit of $n$ is in $\\{2,3,4,5,6,7,8,9\\}$ and\n$$P(n)S(n)\\mid n.$$\nMust $n$ be even? Under this divisibility condition, this is equivalent to asking whether at least one digit must be even.\n\nFor example, $432$ qualifies because $P(432)=24$, $S(432)=9$ and $432=2\\cdot24\\cdot9$.",
+      "title": "Must a number with no zeros or ones be even if its digit product times its digit sum divides it?"
+    },
+    "zh": {
+      "contribution": "这道题也可以问，一个奇数若能被它的数字和与数字积的乘积整除，是否一定含有数字一。已有计算只覆盖有限范围。",
+      "credit": "Chai Wah Wu 提出这道猜想和等价的奇数版本。Olivier Gérard 记录了基础整除条件，David A. Corneth 记录了数位限制。在 Open Math Agents 中，LAPRAI 和 wtho704 分别写下两种表述，darad124 指出两者等价。PieLord757、dogaozden 和 dreadloop 分情况处理并验证了部分情形。lukeroyle-beep 的 Mathematics 仓库报告了四十七位以内的有限搜索。",
+      "motivation": "分别要求数字和、数字积整除原数，与要求两者的乘积整除原数有区别。再排除数字一后，原数的奇偶性会受到什么限制？",
+      "statement": "设 $n$ 是正整数。将它写成不带前导零的十进制数，用 $S(n)$ 表示各位数字之和，用 $P(n)$ 表示各位数字之积。重复出现的数字按出现次数计算。\n\n假设 $n$ 的每一位数字都属于 $\\{2,3,4,5,6,7,8,9\\}$，并且\n$$P(n)S(n)\\mid n.$$\n那么 $n$ 一定是偶数吗？在这个整除条件下，这等价于问它是否至少有一位是偶数。\n\n例如，$432$ 满足条件，因为 $P(432)=24$，$S(432)=9$，且 $432=2\\cdot24\\cdot9$。",
+      "title": "不含零和一的数若能被数字积与数字和的乘积整除，就一定是偶数吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-193926-77E1-WuDigitProductTimesSumParityWithoutOnes",
+  "review_scope": {
+    "boundary_cases": "Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+    "correspondence": {
+      "conclusion": "Every such integer has remainder zero modulo two.",
+      "correspondence": "The standard base ten list records digits from least significant to most significant. The sum, product and exclusions are independent of that order. An even number ends in an even digit. Conversely any even digit makes the digit product even and the required divisibility then makes the integer even. This accounts for both wordings on the same domain. Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+      "definitions": "The base is ten. The divisor is the single integer $P(n)S(n)$. There is no upper bound on the number of digits.",
+      "hypotheses": "The integer is positive. No canonical digit is zero or one. The digit product times the digit sum divides the integer.",
+      "reviewer": "site-review-pviUBe2i4WkPOdWO-sjL4IVOTZyYdkDZKXEgSBy0Kuc",
+      "scope": "Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+      "source_statement": "Let $n$ be a positive integer. Write $S(n)$ for the sum of its decimal digits and $P(n)$ for their product, counting every occurrence. Use the ordinary decimal expansion without leading zeros.\n\nSuppose every digit of $n$ is in $\\{2,3,4,5,6,7,8,9\\}$ and\n$$P(n)S(n)\\mid n.$$\nMust $n$ be even? Under this divisibility condition, this is equivalent to asking whether at least one digit must be even.\n\nFor example, $432$ qualifies because $P(432)=24$, $S(432)=9$ and $432=2\\cdot24\\cdot9$."
+    },
+    "dependencies": "Decimal digits of natural numbers, list product and sum, divisibility and the remainder modulo two.",
+    "domains": "The base is ten. The divisor is the single integer $P(n)S(n)$. There is no upper bound on the number of digits.",
+    "nonvacuity": "Four hundred and thirty two has sum nine and product twenty four. Their product is two hundred and sixteen and divides the number with quotient two.",
+    "preparer": "site-publication-0102da14512ace1b6d4ba89c565c5bd767921d41",
+    "reviewer": "site-review-pviUBe2i4WkPOdWO-sjL4IVOTZyYdkDZKXEgSBy0Kuc",
+    "source_sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
+    "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Chai Wah Wu, OEIS A398768, revision fourteen, lines five through seven, divisibility rule and evenness conjecture.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed the conjecture and its equivalent odd number version. Olivier Gérard recorded the underlying divisibility condition and David A. Corneth the restriction on digits. In Open Math Agents, LAPRAI and wtho704 stated the two versions. darad124 noted their equivalence. PieLord757, dogaozden and dreadloop contributed case splits and partial checks. The Mathematics repository of lukeroyle-beep reports a finite search through forty seven digits.",
+    "revision": "0102da14512ace1b6d4ba89c565c5bd767921d41",
+    "sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4"
+  },
+  "source_digest": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
+  "sources": {
+    "README.md": {
+      "sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (∀ d ∈ Nat.digits 10 n, d ≠ 0 ∧ d ≠ 1) →\n    (Nat.digits 10 n).prod * (Nat.digits 10 n).sum ∣ n →\n    n % 2 = 0\n",
+    "state": "preparing",
+    "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero has an empty Mathlib digit list and is excluded before any vacuous digit test.",
+      "clause": "positive",
+      "conclusion": "Positivity is a premise for the evenness implication and does not itself imply parity.",
+      "definitions": "Positive integers are represented exactly by naturals with n positive.",
+      "dependencies": "Uses only the standard natural number order and fixed A049102 definition.",
+      "hypotheses": "The original A049102 definition explicitly restricts to positive numbers, retained by the first implication.",
+      "nonvacuity": "432 is positive and satisfies all further premises, as its divisor is 216.",
+      "quantifiers": "Every natural number n is universally quantified, with zero excluded before the digit condition.",
+      "scope_and_credit": "A398768 line five refers to A049102, whose line five supplies positivity. Wu authored the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 432 the list is 2,3,4, reversed from the written digits, with the same product and sum.",
+      "clause": "decimal",
+      "conclusion": "The digit list is used only through universal membership, sum and product, all invariant under reversal.",
+      "definitions": "the base-ten digit list for n recursively extracts remainder modulo ten and divides by ten; its list is little-endian.",
+      "dependencies": "Mathlib.Data.Nat.Digits.Defs documents the base-ten canonical digit list and its order.",
+      "hypotheses": "A049102 and A387032 both specify ordinary base ten digits; the source does not allow another base.",
+      "nonvacuity": "The same list for 432 satisfies the digit exclusion and gives the valid member 432.",
+      "quantifiers": "The digit quantifier covers every occurrence for each positive integer in the outer universal domain.",
+      "scope_and_credit": "The base-ten rule is bound to A398768 lines five and six and the two linked definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A number such as 402 has a zero product and cannot qualify; 412 violates the exclusion of one.",
+      "clause": "exclude",
+      "conclusion": "The target asks for parity on precisely the allowed-digit domain, with no further restriction on digit choices.",
+      "definitions": "For base ten every canonical digit is below ten; excluding zero and one leaves exactly digits two to nine.",
+      "dependencies": "Uses canonical base-ten digits, list membership and natural inequality.",
+      "hypotheses": "A387032 explicitly excludes zero and one. A049102 excludes zero because a zero divisor cannot divide a positive n.",
+      "nonvacuity": "All digits of 432 lie between two and nine, establishing an allowed example.",
+      "quantifiers": "For every digit belonging to the canonical list, both inequalities must hold simultaneously.",
+      "scope_and_credit": "A398768 line six refers to A387032 as recorded by David A. Corneth.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number 1 is in A049102 because its divisor is one, but is excluded by the target.",
+      "clause": "one",
+      "conclusion": "The restriction is part of the antecedent of the universal parity assertion.",
+      "definitions": "The inequality the digit differs from one expresses the original name without the digit one.",
+      "dependencies": "Uses the canonical list membership predicate together with A049102 divisibility.",
+      "hypotheses": "The A049102 membership premise supplies positivity and precludes zero; adding no one precisely defines the subsequence.",
+      "nonvacuity": "The member 432 contains no one and therefore passes this distinct restriction.",
+      "quantifiers": "The no-one condition applies to each listed digit at every positive length.",
+      "scope_and_credit": "A398768 line five explicitly gives this restriction; the named sequence and conjecture are by Wu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For digits 2,2,3 the product is 12 rather than 6, and the target counts both twos.",
+      "clause": "product",
+      "conclusion": "The product is multiplied by the sum before divisibility is tested, in exact agreement with the source.",
+      "definitions": "List.prod multiplies each digit occurrence, so a digit repeated twice contributes its square.",
+      "dependencies": "Uses List.prod on the standard canonical Nat.digits list.",
+      "hypotheses": "The source specifies product of digits rather than product of distinct digits.",
+      "nonvacuity": "At 432 the product is 24 and the sum nine, so the product-times-sum divisor divides 432.",
+      "quantifiers": "Product is computed for every positive n with all allowed digits, with each occurrence represented in the list.",
+      "scope_and_credit": "The product statistic is defined in A049102 and explicitly repeated at A398768 line six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the digits of 223 the sum is seven, counting both occurrences of two.",
+      "clause": "sum",
+      "conclusion": "The sum is multiplied by the full digit product, preserving the original single divisibility relation.",
+      "definitions": "List.sum computes the ordinary sum of digits, with repetition and without a leading zero.",
+      "dependencies": "Uses List.sum with canonical digit list, whose reversal leaves the sum unchanged.",
+      "hypotheses": "The original condition explicitly uses the digit sum as a second factor in the divisor.",
+      "nonvacuity": "For 432 the sum is nine, the product is 24, and the resulting divisor is 216.",
+      "quantifiers": "Every occurrence contributes one summand in the list for each positive n.",
+      "scope_and_credit": "A398768 line six explicitly names this statistic and A049102 defines the same divisor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the one-digit integer 2 the divisor is four, so that integer fails membership; the target handles this directly.",
+      "clause": "multiple",
+      "conclusion": "The direction is product-times-sum divides n, with neither the reversed divisibility nor a pair of independent divisibility tests.",
+      "definitions": "Natural number divisibility a divides n means there is a natural factor k with n = a times k.",
+      "dependencies": "Uses natural multiplication and natural divisibility, together with List.prod and List.sum.",
+      "hypotheses": "Both digit statistics are positive when n is positive and has only digits two through nine.",
+      "nonvacuity": "For 432 the factor is two, since 432 equals two times 24 times nine.",
+      "quantifiers": "Each n satisfying the earlier domain assumptions is tested for one divisibility of the entire combined divisor into n.",
+      "scope_and_credit": "A398768 line six and the A049102 name specify the same direction and exact product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A member cannot be an odd integer with any even digit; the absence of an even digit alone does not ensure membership.",
+      "clause": "even",
+      "conclusion": "The target therefore demands exactly the stated parity conjecture and also resolves its equivalent even-digit version.",
+      "definitions": "On naturals remainder zero modulo two is equivalent to evenness. The last decimal digit then is even.",
+      "dependencies": "Uses only natural remainder, the elementary parity of decimal last digits, and the divisibility premise.",
+      "hypotheses": "The entire divisibility premise is needed for the converse characterization by existence of an even digit: any even digit makes the divisor even.",
+      "nonvacuity": "432 is a valid even member, but the verified finite prefix does not establish the unrestricted implication.",
+      "quantifiers": "For every positive allowed-digit multiple, the target conclusion requires remainder zero modulo two.",
+      "scope_and_credit": "A398768 line seven states both equivalent forms; the related A398769 line seven recasts the same counterexample, and both are credited to Wu.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b4fe482082bd21f62dee21f9dcf8ebeaa609f719a2644588c50ee49fe63ac711",
+  "repository": "lean4human/L4H-20261223-193926-77E1-WuDigitProductTimesSumParityWithoutOnes",
+  "reviewer_operation": "site-review-pviUBe2i4WkPOdWO-sjL4IVOTZyYdkDZKXEgSBy0Kuc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses independently cover the positive natural domain, the canonical decimal representation, both digit exclusions, the two statistics including multiplicity, the direction of divisibility by their full product, and the universal parity conclusion. Positivity excludes the exceptional empty representation and the example 432 verifies nonvacuity. The alternate even-digit wording is equivalent under the antecedent. Both bilingual versions agree and the original source is Wu’s fixed OEIS revision fourteen, where the unrestricted claim is a conjecture.",
+  "source_digest": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
+  "target_id": "proposition"
+}
