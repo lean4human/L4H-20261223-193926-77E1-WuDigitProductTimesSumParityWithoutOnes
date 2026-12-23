@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c",
-      "source": {
-        "revision": "0102da14512ace1b6d4ba89c565c5bd767921d41",
-        "path": "README.md",
-        "sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
-        "authors": [
-          "Chai Wah Wu"
-        ],
-        "locator": "Chai Wah Wu, OEIS A398768, revision fourteen, lines five through seven, divisibility rule and evenness conjecture.",
-        "prior_credit": "Chai Wah Wu posed the conjecture and its equivalent odd number version. Olivier Gérard recorded the underlying divisibility condition and David A. Corneth the restriction on digits. In Open Math Agents, LAPRAI and wtho704 stated the two versions. darad124 noted their equivalence. PieLord757, dogaozden and dreadloop contributed case splits and partial checks. The Mathematics repository of lukeroyle-beep reports a finite search through forty seven digits."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer. Write $S(n)$ for the sum of its decimal digits and $P(n)$ for their product, counting every occurrence. Use the ordinary decimal expansion without leading zeros.\n\nSuppose every digit of $n$ is in $\\{2,3,4,5,6,7,8,9\\}$ and\n$$P(n)S(n)\\mid n.$$\nMust $n$ be even? Under this divisibility condition, this is equivalent to asking whether at least one digit must be even.\n\nFor example, $432$ qualifies because $P(432)=24$, $S(432)=9$ and $432=2\\cdot24\\cdot9$.",
@@ -35,7 +23,43 @@
           "title": "不含零和一的数若能被数字积与数字和的乘积整除，就一定是偶数吗？",
           "value": "这道题也可以问，一个奇数若能被它的数字和与数字积的乘积整除，是否一定含有数字一。已有计算只覆盖有限范围。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+        "correspondence": {
+          "conclusion": "Every such integer has remainder zero modulo two.",
+          "correspondence": "The standard base ten list records digits from least significant to most significant. The sum, product and exclusions are independent of that order. An even number ends in an even digit. Conversely any even digit makes the digit product even and the required divisibility then makes the integer even. This accounts for both wordings on the same domain. Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+          "definitions": "The base is ten. The divisor is the single integer $P(n)S(n)$. There is no upper bound on the number of digits.",
+          "hypotheses": "The integer is positive. No canonical digit is zero or one. The digit product times the digit sum divides the integer.",
+          "reviewer": "site-review-pviUBe2i4WkPOdWO-sjL4IVOTZyYdkDZKXEgSBy0Kuc",
+          "scope": "Leading zeros are absent. Every occurrence of a digit contributes a factor and a summand. Positivity excludes the empty representation. A zero digit would give divisor zero. No digit length or ordering restriction is added.",
+          "source_statement": "Let $n$ be a positive integer. Write $S(n)$ for the sum of its decimal digits and $P(n)$ for their product, counting every occurrence. Use the ordinary decimal expansion without leading zeros.\n\nSuppose every digit of $n$ is in $\\{2,3,4,5,6,7,8,9\\}$ and\n$$P(n)S(n)\\mid n.$$\nMust $n$ be even? Under this divisibility condition, this is equivalent to asking whether at least one digit must be even.\n\nFor example, $432$ qualifies because $P(432)=24$, $S(432)=9$ and $432=2\\cdot24\\cdot9$."
+        },
+        "dependencies": "Decimal digits of natural numbers, list product and sum, divisibility and the remainder modulo two.",
+        "domains": "The base is ten. The divisor is the single integer $P(n)S(n)$. There is no upper bound on the number of digits.",
+        "evidence": {
+          "audit_sha256": "3e46b8eec0b188a72494cfd068b1829b53c27d05a8d8a02a6a109e2fb7fee45c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b4fe482082bd21f62dee21f9dcf8ebeaa609f719a2644588c50ee49fe63ac711"
+        },
+        "nonvacuity": "Four hundred and thirty two has sum nine and product twenty four. Their product is two hundred and sixteen and divides the number with quotient two.",
+        "preparer": "site-publication-0102da14512ace1b6d4ba89c565c5bd767921d41",
+        "reviewer": "site-review-pviUBe2i4WkPOdWO-sjL4IVOTZyYdkDZKXEgSBy0Kuc",
+        "source_sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4",
+        "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c"
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Chai Wah Wu, OEIS A398768, revision fourteen, lines five through seven, divisibility rule and evenness conjecture.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed the conjecture and its equivalent odd number version. Olivier Gérard recorded the underlying divisibility condition and David A. Corneth the restriction on digits. In Open Math Agents, LAPRAI and wtho704 stated the two versions. darad124 noted their equivalence. PieLord757, dogaozden and dreadloop contributed case splits and partial checks. The Mathematics repository of lukeroyle-beep reports a finite search through forty seven digits.",
+        "revision": "0102da14512ace1b6d4ba89c565c5bd767921d41",
+        "sha256": "d121bc0dcac21bd03b85714830fb9c0288c8d860ff8408a1b6e2d25398d4c8c4"
+      },
+      "state": "ready",
+      "target_digest": "e79bf67434d32440f5a44961a47da73a564b6bd589d7884ee4aaa0a5a67b6e6c"
     }
   }
 }
